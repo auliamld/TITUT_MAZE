@@ -1,22 +1,29 @@
+#ifndef DISPLAY_H
+#define DISPLAY_H
 
+// Konstanta menu utama
+enum MenuUtama {
+    MENU_MULAI = 1,
+    MENU_INSTRUKSI = 2,
+    MENU_KELUAR = 3
+};
 
-#ifndef display.h
-#define display.h
-
-// Hasil pilihan menu utama (dikembalikan oleh tampilMenuUtama)
-enum { MENU_MULAI = 1, MENU_INSTRUKSI = 2, MENU_KELUAR = 3 };
-
-// Inisialisasi dan penutupan ncurses
+// Inisialisasi dan penutupan tampilan
 void initTampilan();
 void akhiriTampilan();
 
 // Menu
-int tampilMenuUtama();   // MENU_MULAI / MENU_INSTRUKSI / MENU_KELUAR
-int tampilMenuLevel();   // 1 = Easy, 2 = Medium, 3 = Hard, 0 = kembali
+int tampilMenuUtama();
+int tampilMenuLevel();
 
-// Layar
+// Instruksi permainan
 void tampilInstruksi();
+
+// Tampilan permainan
 void tampilkanGame(int level, int y, int x, int waktu, int langkah);
-void tampilkanHasil(bool menang);   // true = YOU WIN, false = GAME OVER
+
+// Tampilan hasil
+void tampilkanHasil(bool menang);
 
 #endif
+
