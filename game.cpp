@@ -7,29 +7,29 @@
 #include "player.h"  
 #include "display.h" 
 
-// Fungsi untuk menjalankan game sesuai levelnya
+// Fungsi buat jalanin game
 void jalankanGame(int level) {
 
-    Player pemain; // Membuat objek pemain
+    Player pemain;
 
-    // Menentukan posisi awal pemain
+    // posisi awal pemain
     pemain.x = 1;
     pemain.y = 1;
 
-    int waktu = getWaktuLevel(level); // Mengambil waktu sesuai level
-    int langkah = 0; // Menghitung jumlah langkah
-    int tick = 0; // Menghitung interval waktu
+    int waktu = getWaktuLevel(level); 
+    int langkah = 0; 
+    int tick = 0; 
 
-    bool menang = false; // Status kemenangan
-    bool keluar = false; // Status keluar dari game
+    bool menang = false; 
+    bool keluar = false; 
 
-    // Input diperiksa setiap 100 milidetik
+    // Input dicek setiap 100 milidetik
     timeout(100);
 
-    // Game berjalan selama waktu masih tersedia
+    // Game jalan selama waktu masih ada
     while (waktu > 0) {
 
-        // Menampilkan kondisi permainan
+        // Nampilin tampilan game
         tampilkanGame(
             level,
             pemain.y,
@@ -38,41 +38,41 @@ void jalankanGame(int level) {
             langkah
         );
 
-        // Membaca tombol yang ditekan pemain
+         // Baca tombol yang ditekan
         int tombol = getch();
 
-        // Keluar dari game jika menekan Q
+        // Keluar kalau tekan Q
         if (tombol == 'q' || tombol == 'Q') {
             keluar = true;
             break;
         }
 
-        // Memproses gerakan pemain, langkah bertambah jika berhasil
+       // Gerakin pemain dan hitung langkahnya
         if (gerakPemain(level, tombol, pemain)) {
             langkah++;
         }
 
-        // Mengecek apakah pemain sudah sampai pintu keluar
+         // Cek apakah pemain sudah sampai pintu keluar
         if (getIsiLabirin(level, pemain.y, pemain.x) == 'E') {
             menang = true;
             break;
         }
 
-        // Menghitung waktu permainan
+        // itung waktu permainan
         tick++;
 
-        // Setiap 10 tick, waktu berkurang 1 detik
+        // Waktu berkurang setiap 10 tick
         if (tick >= 10) {
             waktu--;
             tick = 0;
         }
     }
 
-    // Menghentikan fungsi jika pemain memilih keluar
+    // brhenti kalau pemain memilih keluar
     if (keluar) {
         return;
     }
 
-    // Menampilkan hasil akhir permainan
+     // Nampilin hasil permainan
     tampilkanHasil(menang);
 }
