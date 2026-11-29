@@ -118,9 +118,9 @@ int getWaktuLevel(int level) {
         return 80;
     }
     else if (level == 2) {
-        return 70;
+        return 75;
     }
     else {
-        return 60;
+        return 70;
     }
 }
