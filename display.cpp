@@ -1,5 +1,3 @@
-// Bagian Display: interface dan menu game Labirin (hanya ncurses)
-
 #include <ncurses.h>
 #include "display.h"
 #include "maze.h"   // getIsiLabirin(), getTinggiLabirin(), getLebarLabirin()
