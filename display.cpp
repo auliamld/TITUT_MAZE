@@ -88,7 +88,7 @@ void tampilInstruksi() {
 
 void tampilkanGame(int level, int y, int x, int waktu, int langkah) {
     erase();
-    int tinggi = getTinggiLabirin(level), lebar = getLebarLabirin(level);
+    int tinggi = getTinggi(level),lebar= getLebarLabirin(level);
     int offX = (getmaxx(stdscr) - lebar * 2) / 2, offY = 3;   // 1 sel = 2 kolom
     if (offX < 0) offX = 0;
 
