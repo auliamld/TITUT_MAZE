@@ -1,5 +1,3 @@
-// Bagian Display: interface dan menu game Labirin (hanya ncurses)
-
 #include <ncurses.h>
 #include "display.h"
 #include "maze.h"   // getIsiLabirin(), getTinggiLabirin(), getLebarLabirin()
@@ -118,7 +116,7 @@ static chtype karakterDinding(int level, int tinggi, int lebar, int i, int j) {
 
 void tampilkanGame(int level, int y, int x, int waktu, int langkah) {
     erase();
-    int tinggi = getTinggiLabirin(level), lebar = getLebarLabirin(level);
+    int tinggi = getTinggi(level), lebar = getLebar(level);
     int offX = (getmaxx(stdscr) - lebar) / 2, offY = 2;   // 1 sel = 1 kolom
     if (offX < 0) offX = 0;
 
