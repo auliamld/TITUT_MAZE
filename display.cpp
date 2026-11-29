@@ -61,12 +61,12 @@ void akhiriTampilan() { curs_set(1); endwin(); }
 
 int tampilMenuUtama() {
     const char *p[] = {"Mulai Permainan", "Instruksi Permainan", "Keluar"};
-    int h = menuPilihan("L A B I R I N", p, 3, "Panah / W S = pilih   ENTER = ok");
+    int h = menuPilihan("M A Z E", p, 3, "Panah / W S = pilih   ENTER = ok");
     return h < 0 ? MENU_KELUAR : h + 1;
 }
 
 int tampilMenuLevel() {
-    const char *p[] = {"Level 1 - Mudah", "Level 2 - Sedang", "Level 3 - Sulit", "Kembali"};
+    const char *p[] = {"Level 1 - Easy", "Level 2 - Medium", "Level 3 - Hard", "Kembali"};
     int h = menuPilihan("PILIH LEVEL", p, 4, "Panah / W S = pilih   ENTER = ok   Q = kembali");
     return (h < 0 || h == 3) ? 0 : h + 1;   // 0 = kembali
 }
