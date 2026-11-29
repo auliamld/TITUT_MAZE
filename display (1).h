@@ -1,7 +1,7 @@
-// Bagian Display: deklarasi interface dan menu game Labirin (hanya ncurses)
 
-#ifndef DISPLAY_H
-#define DISPLAY_H
+
+#ifndef display.h
+#define display.h
 
 // Hasil pilihan menu utama (dikembalikan oleh tampilMenuUtama)
 enum { MENU_MULAI = 1, MENU_INSTRUKSI = 2, MENU_KELUAR = 3 };
