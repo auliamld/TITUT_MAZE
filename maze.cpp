@@ -79,17 +79,33 @@ const char* hard[T3] = {
 };
 
 int getTinggi(int level) {
-    if (level == 1) return T1;
-    if (level == 2) return T2;
-    return T3;
+    if (level == 1) {
+        return T1;
+    }
+
+    else if (level == 2) {
+        return T2;
+    }
+
+    else{
+        return T3;
+    }
 }
 
 
 // Mengambil lebar labirin berdasarkan level
 int getLebar(int level) {
-    if (level == 1) return L1;
-    if (level == 2) return L2;
-    return L3;
+    if (level == 1) {
+        return L1;
+    }
+
+    else if (level == 2) {
+        return L2;
+    }
+
+    else{
+        return L3;
+    }
 }
 
 // Mengambil isi labirin berdasarkan level
